@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="星河书店，Mastra Factory 的公开示例项目。">
+  <title>书目 | 星河书店</title>
+  <link rel="stylesheet" href="styles.css">
+  <script type="module" src="bookstore.mjs"></script>
+</head>
+<body>
+  <a class="skip" href="#catalog">跳到书目</a>
+  <header class="masthead">
+    <a class="brand" href="./" aria-label="星河书店首页"><span aria-hidden="true">✦</span> 星河书店</a>
+    <nav aria-label="主导航"><a href="#catalog">书目</a><a href="guide/">Factory 学习中心</a></nav>
+  </header>
+  <main id="catalog">
+    <section class="intro">
+      <div><h1>星河书店<span aria-hidden="true">。</span></h1><p>从一张工单开始，观察一次改动如何变成你能用上的功能。</p></div>
+      <p class="intro-note"><span>研发演练项目</span><a href="https://github.com/ganggangtian/mastra-factory-bookstore-demo/issues">查看 GitHub 工单</a></p>
+    </section>
+    <section class="catalog" aria-labelledby="catalog-title">
+      <h2 id="catalog-title">浏览书目</h2>
+      <form id="search" role="search">
+        <label for="query">书名关键词</label>
+        <div class="search-row">
+          <input id="query" type="search" placeholder="搜索书名，例如 三体" autocomplete="off">
+          <button type="submit">搜索</button>
+        </div>
+      </form>
+      <p id="status" role="status" aria-live="polite"></p>
+      <ul class="books" id="books"></ul>
+    </section>
+    <noscript>请启用 JavaScript 以浏览书目和搜索。</noscript>
+  </main>
+</body>
+</html>
