@@ -56,7 +56,7 @@ th { color: var(--ink); background: var(--page); }
 </header>
 <div class="spread">
   <aside>
-    <details open><summary>本页目录</summary><nav aria-label="本页目录"><ol><li><a href="#section-1">1. 首次配置 GitHub App</a></li><li><a href="#section-4">2. 在 Factory 关联仓库、开启接入和选择模型</a></li><li><a href="#section-7">3. 一次性确认合并后会发布</a></li><li><a href="#section-8">4. 创建一张 AI 能验收的工单</a></li><li><a href="#section-9">5. 启动 AI，查看并批准方案</a></li><li><a href="#section-10">6. 看 AI 实现、测试和预览</a></li><li><a href="#section-11">7. 审查 PR，然后在 GitHub 合并</a></li><li><a href="#section-12">8. 等发布成功，再打开线上站点验收</a></li><li><a href="#section-13">本地演示练习</a></li><li><a href="#section-14">附录 · 启停与常见故障</a></li></ol></nav></details>
+    <details open><summary>本页目录</summary><nav aria-label="本页目录"><ol style="list-style:none;padding-inline-start:0"><li><a href="#section-1">1. 首次配置 GitHub App</a></li><li><a href="#section-4">2. 在 Factory 关联仓库、开启接入和选择模型</a></li><li><a href="#section-7">3. 一次性确认合并后会发布</a></li><li><a href="#section-8">4. 创建一张 AI 能验收的工单</a></li><li><a href="#section-9">5. 启动 AI，查看并批准方案</a></li><li><a href="#section-10">6. 看 AI 实现、测试和预览</a></li><li><a href="#section-11">7. 审查 PR，然后在 GitHub 合并</a></li><li><a href="#section-12">8. 等发布成功，再打开线上站点验收</a></li><li><a href="#section-13">本地演示练习</a></li><li><a href="#section-14">附录 · 启停与常见故障</a></li></ol></nav></details>
   </aside>
   <main id="content">
     <h1>Mastra Factory 操作使用手册</h1>
@@ -198,7 +198,7 @@ th { color: var(--ink); background: var(--page); }
 <li>保持在实现会话。到工作区的 <strong>文件 / 变更</strong> 查看实际改动，到会话里展开测试工具结果，核对 <code>npm test</code> 的退出状态。工具出现人工审批时，先看命令、目录和目的，再决定是否批准。</li>
 <li>如果 AI 漏了验收条件，在同一个会话补充，比如「请验证科普分类搜索三体时，计数仍显示 0 本并保留无匹配提示，补测试后再更新 PR。」</li>
 <li>如果沙箱支持端口预览，在会话发「请为当前分支启动静态预览，返回可打开的预览链接。不要修改部署配置。」打开链接，照第 4 步的验收条件点一遍。使用本机执行环境时需在本机打开开发服务器的地址，能否生成分享链接由沙箱决定。</li>
-<li>等 AI 给出 GitHub PR 链接。打开确认 PR 属于正确的仓库，目标是 <code>main</code>，正文有关联的 Issue，并列出了实际测试。</li>
+<li>等 AI 给出 GitHub PR 链接。打开确认 PR 属于正确的仓库，目标是 <code>main</code>，正文列出了实际测试，并用 <code>Closes #实际编号</code> 关联本工单。比如工单编号是 12，PR 正文应写 <code>Closes #12</code>，GitHub 合并后会关闭对应工单。</li>
 </ol>
 <p><strong>检查点</strong>　能看到代码 diff、真实测试结果和一条针对本任务的 PR 链接。没有 PR 时先查看会话最后一个失败的命令，例如测试失败、分支推送失败或 App 缺少权限。<a href="https://factory.mastra.ai/using/sessions">会话</a> · <a href="https://factory.mastra.ai/using/previews">预览</a></p>
 <p>如果失败的是沙箱中的 <code>gh</code> 命令，先让 AI 尝试用 Factory 的内置源码工具提交 PR。团队流程需要使用命令行时，由管理员按文档配置 <strong>设置 → 代码仓库 → GitHub CLI 令牌</strong>，凭据只填在设置里。<a href="https://factory.mastra.ai/configure/github#sandbox-command-line-access">沙箱命令行鉴权</a></p>
