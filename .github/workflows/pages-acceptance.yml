@@ -1,0 +1,44 @@
+name: 线上书店验收
+on:
+  workflow_run:
+    workflows: ['pages build and deployment']
+    types: [completed]
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  deployments: read
+
+concurrency:
+  group: bookstore-online-acceptance
+  cancel-in-progress: true
+
+jobs:
+  verify:
+    name: accept-issue-1
+    if: github.ref == 'refs/heads/main' && (github.event_name == 'workflow_dispatch' || (github.event.workflow_run.conclusion == 'success' && github.event.workflow_run.head_sha == github.sha && github.event.workflow_run.head_repository.full_name == github.repository))
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: '22'
+      - name: 准备浏览器检查
+        run: |
+          npm install --prefix "$RUNNER_TEMP/bookstore-browser" --no-package-lock --no-audit --no-fund playwright-core@1.65.1
+          cp acceptance/verify-live.mjs "$RUNNER_TEMP/bookstore-browser/"
+      - name: 核对本次 Pages 发布并在浏览器验证
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          export BROWSER_EXECUTABLE="$(command -v google-chrome)"
+          node "$RUNNER_TEMP/bookstore-browser/verify-live.mjs"
+      - name: 保存本次验收记录
+        uses: actions/upload-artifact@v4
+        with:
+          name: bookstore-live-acceptance
+          path: .acceptance/
+          include-hidden-files: true
+          if-no-files-found: error
