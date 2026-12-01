@@ -56,129 +56,236 @@ th { color: var(--ink); background: var(--page); }
 </header>
 <div class="spread">
   <aside>
-    <details open><summary>本页目录</summary><nav aria-label="本页目录"><ol><li><a href="#section-1">第一次打开</a></li><li><a href="#section-2">手机浏览</a></li><li><a href="#section-3">查看真实 GitHub 交付</a></li><li><a href="#section-4">走一遍任务流程</a></li><li><a href="#section-5">停止、重启和重新安装</a></li><li><a href="#section-7">接入真实仓库和模型</a></li><li><a href="#section-8">维护中文资源</a></li><li><a href="#section-9">本次验收记录</a></li></ol></nav></details>
+    <details open><summary>本页目录</summary><nav aria-label="本页目录"><ol><li><a href="#section-1">1. 首次配置 GitHub App</a></li><li><a href="#section-4">2. 在 Factory 关联仓库、开启接入和选择模型</a></li><li><a href="#section-7">3. 一次性确认合并后会发布</a></li><li><a href="#section-8">4. 创建一张 AI 能验收的工单</a></li><li><a href="#section-9">5. 启动 AI，查看并批准方案</a></li><li><a href="#section-10">6. 看 AI 实现、测试和预览</a></li><li><a href="#section-11">7. 审查 PR，然后在 GitHub 合并</a></li><li><a href="#section-12">8. 等发布成功，再打开线上站点验收</a></li><li><a href="#section-13">本地演示练习</a></li><li><a href="#section-14">附录 · 启停与常见故障</a></li></ol></nav></details>
   </aside>
   <main id="content">
     <h1>Mastra Factory 操作使用手册</h1>
-    <article><p>想按角色和研发场景了解产品时，先看 <a href="index.html">功能与场景指南</a>。本手册用于启动环境、操作演示和接入真实服务。</p>
-<h2 id="section-1">第一次打开 <a class="anchor" href="#section-1" aria-label="链接到这一节">#</a></h2>
-<ol>
-<li>在部署机器上用浏览器打开 <a href="http://localhost:4111">http://localhost:4111</a>。请沿用这个地址，登录会话与浏览器访问的主机名关联。</li>
-<li>用演示账户登录。邮箱是 <code>demo@factory.example</code>，生成的随机密码在项目目录的 <code>.runtime/demo-account.json</code> 中。这个文件属于本机运行数据，勿提交到版本库。</li>
-<li>点击左侧「星河书店演示看板」。如果左栏收起，先展开。</li>
-<li>点左下设置图标，进入「我的账户 → 偏好设置」。语言和主题在一起。首次访问跟随浏览器语言，之后记住所选语言。切换会刷新页面，先保存正在编辑的内容。</li>
-</ol>
-<h2 id="section-2">手机浏览 <a class="anchor" href="#section-2" aria-label="链接到这一节">#</a></h2>
-<p>在手机上打开 <a href="https://ganggangtian.github.io/mastra-factory-bookstore-demo/guide/manual.html">线上操作手册</a> 或 <a href="https://ganggangtian.github.io/mastra-factory-bookstore-demo/guide/">功能与场景指南</a>。两个 HTML 文件从项目内的 Markdown 生成，下载后也能离线阅读。手机上的 <code>localhost</code> 指向手机本身，电脑的 Factory 仍在部署机器上使用。</p>
-<h2 id="section-3">查看真实 GitHub 交付 <a class="anchor" href="#section-3" aria-label="链接到这一节">#</a></h2>
-<ol>
-<li>打开 <a href="https://ganggangtian.github.io/mastra-factory-bookstore-demo/">线上星河书店</a>。</li>
-<li>对照 <a href="https://github.com/ganggangtian/mastra-factory-bookstore-demo/issues/1">GitHub 工单 #1</a> 和 <a href="https://github.com/ganggangtian/mastra-factory-bookstore-demo/pull/2">PR #2</a>，查看需求、代码改动、自动测试和合并。</li>
-<li>选择「科普」应只剩《时间简史》。输入「三体」并切回「小说」，应只剩《三体》。清除关键词和分类后，应看到三本书。</li>
-<li>在星河书店演示看板打开已完成的「给书目增加分类筛选」。卡片附有工单、PR 和线上预览。要重新核对，可运行 <code>npm.cmd run demo:github</code>，它在核对 GitHub 合并与发布结果后回填卡片。</li>
-</ol>
-<h2 id="section-4">走一遍任务流程 <a class="anchor" href="#section-4" aria-label="链接到这一节">#</a></h2>
+    <article><p>本手册带你做一次可发布的代码改动。你在 GitHub 提工单，在 Factory 启动 AI、审批方案和看变更，最后到 GitHub 合并，等 Pages 发布后亲自验收。示例给星河书店加一条「显示 X 本 / 共 Y 本」的书目计数。</p>
 <table>
 <thead>
 <tr>
-<th>阶段</th>
-<th>演示任务</th>
+<th>你现在在哪里</th>
+<th>从哪一步开始</th>
 </tr>
 </thead>
 <tbody><tr>
-<td>待处理</td>
-<td>验证空查询提示</td>
+<td>只想用已运行的本地演示熟悉看板</td>
+<td>看最后的「本地演示练习」。</td>
 </tr>
 <tr>
-<td>方案确认</td>
-<td>导出订单 CSV 时保留中文</td>
+<td>想让 Factory 第一次处理 GitHub 工单</td>
+<td>从第 1 步配置。准备有写权限的测试仓库、可用的模型凭据，以及 GitHub 能访问的 Factory HTTPS 地址。</td>
 </tr>
 <tr>
-<td>实现中</td>
-<td>给书目增加分类筛选</td>
-</tr>
-<tr>
-<td>待审查</td>
-<td>补充本地启动说明</td>
-</tr>
-<tr>
-<td>已完成</td>
-<td>修复中文书名的搜索匹配</td>
+<td>Factory 已能收到该仓库的新工单，工单会话也能调用模型</td>
+<td>核对第 3 步的发布设置，再从第 4 步建工单。</td>
 </tr>
 </tbody></table>
+<p><strong>当前这套本地 Factory 仍在演示模式。</strong> 你可以登录、操作卡片和查看之前的 GitHub 交付记录。要让 AI 自己克隆仓库、修改代码和开 PR，先完成第 1 至 3 步。之前的 <a href="https://github.com/ganggangtian/mastra-factory-bookstore-demo/issues/1">工单 #1</a> 和 <a href="https://github.com/ganggangtian/mastra-factory-bookstore-demo/pull/2">PR #2</a> 可用来对照结果，这次练习请建一张新工单。</p>
+<h2 id="section-1">1. 首次配置 GitHub App <a class="anchor" href="#section-1" aria-label="链接到这一节">#</a></h2>
+<h3 id="section-2">1.1 准备 Factory 的地址 <a class="anchor" href="#section-2" aria-label="链接到这一节">#</a></h3>
 <ol>
-<li>打开任意卡片，查看中文描述和验收要求。</li>
-<li>用卡片菜单或拖动将「验证空查询提示」移到「方案确认」。依次移到「实现中」「待审查」「已完成」。刷新后确认位置仍然正确。</li>
-<li>想看搜索和 CSV 的具体验收，可以在项目根目录运行 <code>npm.cmd --prefix demo/bookstore test</code>。测试覆盖中文匹配、英文大小写、空输入和 UTF-8 CSV。</li>
-<li>运行 <code>npm.cmd run demo:run</code> 可重走自动化演练。脚本创建或复用「演练：空查询显示中文提示」，经原生看板依次进入规划、实现、审查和完成。在独立的 <code>.runtime/bookstore-rehearsal</code> Git 仓库创建实现分支，写入变更、运行测试并合并到本地 <code>main</code>。提交标识记录在卡片和 <code>.runtime/demo-rehearsal.json</code>。</li>
+<li>选择要连接的 Factory。<strong>Mastra 托管版</strong>可以在「设置 → 代码仓库」打开 GitHub 授权，按页面提示安装 App，然后直接进入第 2 步。手头只有本地演示、还没有 HTTPS 地址时，也可以先用托管版完成这次练习。</li>
+<li><strong>本项目自托管版</strong>由部署者准备一个稳定的 HTTPS 地址，把它转发到 Factory 的服务端口 4111。下面用 <code>https://factory.example.com</code> 举例，请换成自己的地址。GitHub 需要能访问 webhook，浏览器也需要能访问授权回调。</li>
+<li>在自托管项目的 <code>.env</code> 中将 <code>MASTRACODE_PUBLIC_URL</code> 改为该 HTTPS 地址，将 <code>FACTORY_DEMO</code> 设为 <code>false</code>。保留数据库连接和已有加密密钥。对外开放前先确认已有管理员能登录，再设 <code>FACTORY_ALLOW_SIGN_UP=false</code> 关闭公开注册。团队部署使用独立环境。</li>
 </ol>
-<p>演示看板用原生 Factory 看板和数据库保存任务。各阶段配置为手动流转。自动化演练由脚本驱动阶段、Git 和测试。模型设置里另有名为 <code>Factory Local Demo</code> 的本地模型端点，用固定的中文流式回复验证模型接口。真实 GitHub 示例走仓库自己的 CI 与 Pages。Factory 原生接管仓库需按下文配置 GitHub App 和可用模型。</p>
-<h2 id="section-5">停止、重启和重新安装 <a class="anchor" href="#section-5" aria-label="链接到这一节">#</a></h2>
-<p>在 PowerShell 中进入项目根目录。平时重启只需以下命令：</p>
+<p><strong>检查点</strong>　用浏览器打开你选定的 Factory 地址，应能看到登录页。GitHub App 创建和回调配置完成后再验证 webhook。<a href="https://factory.mastra.ai/deployment">Factory 部署说明</a></p>
+<h3 id="section-3">1.2 在 GitHub 创建并安装 App <a class="anchor" href="#section-3" aria-label="链接到这一节">#</a></h3>
+<ol>
+<li>登录 GitHub，点右上头像 → <strong>Settings → Developer settings → GitHub Apps → New GitHub App</strong>。</li>
+<li>填 App 名称，例如 <code>your-name-factory-training</code>。将 <strong>Homepage URL</strong> 填为 Factory HTTPS 地址，<strong>Callback URL</strong> 填为 <code>https://factory.example.com/auth/github/callback</code>。</li>
+<li>在 <strong>Webhook</strong> 区启用 <strong>Active</strong>。将 <strong>Webhook URL</strong> 填为 <code>https://factory.example.com/web/github/webhook</code>，设置一段随机的 <strong>Webhook secret</strong>，后面原样填入 Factory。</li>
+<li>在 <strong>Repository permissions</strong> 里给 <code>Contents</code>、<code>Issues</code>、<code>Pull requests</code> 选择 <strong>Read and write</strong>。保留自动授予的 <code>Metadata: Read-only</code>。订阅 <strong>Issues</strong>、<strong>Issue comment</strong>、<strong>Pull request</strong>、<strong>Pull request review</strong> 和 <strong>Pull request review comment</strong>。在底部选择 <strong>Only on this account</strong>，再点 <strong>Create GitHub App</strong>。</li>
+<li>打开 App 的 <strong>General</strong> 页面，记录 <strong>App ID</strong>、<strong>Client ID</strong>，点击 <strong>Generate a new client secret</strong> 和 <strong>Generate a private key</strong>。App slug 取 App 安装链接 <code>github.com/apps/&lt;slug&gt;</code> 最后一段。</li>
+<li>在本项目的 <code>.env</code> 填好下表，再运行 <code>.\scripts\local-server.ps1 stop</code> 和 <code>.\scripts\local-server.ps1 start</code>。把私钥按下表格式保存，凭据留在服务端。</li>
+<li>回到 GitHub App 左侧 <strong>Install App</strong> → 目标账号的 <strong>Install</strong> → <strong>Only select repositories</strong>。只勾选要练习的仓库，例如 <code>ganggangtian/mastra-factory-bookstore-demo</code>，再点 <strong>Install</strong>。</li>
+</ol>
+<table>
+<thead>
+<tr>
+<th><code>.env</code> 项</th>
+<th>填什么</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>GITHUB_APP_ID</code></td>
+<td>App ID</td>
+</tr>
+<tr>
+<td><code>GITHUB_APP_CLIENT_ID</code></td>
+<td>Client ID</td>
+</tr>
+<tr>
+<td><code>GITHUB_APP_CLIENT_SECRET</code></td>
+<td>新生成的 Client secret</td>
+</tr>
+<tr>
+<td><code>GITHUB_APP_SLUG</code></td>
+<td>App 安装链接的最后一段</td>
+</tr>
+<tr>
+<td><code>GITHUB_APP_PRIVATE_KEY</code></td>
+<td>下载的 PEM 全文。可以放在双引号内，用字面量 <code>\n</code> 表示每处换行，保留 BEGIN 和 END 行。</td>
+</tr>
+<tr>
+<td><code>GITHUB_APP_WEBHOOK_SECRET</code></td>
+<td>与 App 的 Webhook secret 完全一致</td>
+</tr>
+</tbody></table>
+<p><strong>检查点</strong>　GitHub 的 App 安装列表里能看到目标仓库。App 设置的 <strong>Advanced → Recent Deliveries</strong> 可查看 webhook 请求和响应，首次收到工单时再检查一次。<a href="https://factory.mastra.ai/configure/github#use-your-own-github-app">Factory 的 GitHub App 权限、事件与回调</a> · <a href="https://docs.github.com/en/apps/creating-github-apps/registering-a-github-app/registering-a-github-app">注册 GitHub App</a></p>
+<h2 id="section-4">2. 在 Factory 关联仓库、开启接入和选择模型 <a class="anchor" href="#section-4" aria-label="链接到这一节">#</a></h2>
+<h3 id="section-5">2.1 让 AI 找得到代码，让工单进得来看板 <a class="anchor" href="#section-5" aria-label="链接到这一节">#</a></h3>
+<ol>
+<li>登录 Factory，从左下打开 <strong>设置 → 代码仓库</strong>。如果你还没有 Factory，在首次设置里的 <strong>选择代码库</strong> 选同一个仓库。</li>
+<li>在 GitHub 区点 <strong>连接 GitHub（Connect GitHub）</strong>，按 GitHub 页面完成授权，再返回 Factory。</li>
+<li>在 <strong>已添加到此工作台</strong> 区点 <strong>添加代码仓库（Add repository）</strong>，选择 <code>ganggangtian/mastra-factory-bookstore-demo</code>。已经在列表中的仓库可跳过这一步。</li>
+<li>在同一仓库区域展开初始化配置。星河书店的测试仅需要 Node.js 22 或更新版本，执行 <code>npm test</code>，无需安装应用依赖。换成自己的仓库时，按 README 配置初始化命令，并确认沙箱装有 Git、运行时和构建工具。</li>
+<li>进入 <strong>设置 → 任务接入</strong>。在 GitHub 区域找到 <strong>从以下来源接收工单（Bring in issues from）</strong>，点 <strong>添加代码仓库</strong>，选中同一个仓库。界面如果另有 <strong>同步 GitHub 工单</strong> 开关，将它打开。</li>
+</ol>
+<p><strong>检查点</strong>　同一个仓库出现在「代码仓库」和「任务接入」两处。仓库列表没有它时，先回 GitHub 检查 App 安装范围，再在 Factory 的连接页刷新。<a href="https://factory.mastra.ai/configure/github">GitHub 接入</a> · <a href="https://factory.mastra.ai/configure/sandboxes">沙箱与仓库初始化</a></p>
+<p>如果专门在团队环境练习，使用隔离沙箱。本项目的自托管模板在 Factory 进程所在机器执行命令。</p>
+<h3 id="section-6">2.2 让工单运行使用有效模型 <a class="anchor" href="#section-6" aria-label="链接到这一节">#</a></h3>
+<ol>
+<li>打开 <strong>设置 → 模型</strong>。在 <strong>工作台默认设置</strong> 的供应商区域点 <strong>添加供应商（Add provider）</strong>。选择你已有账号的供应商，按页面输入 API 密钥或完成供应商登录。</li>
+<li>使用自建模型时选择 <strong>自定义端点（Custom endpoint）</strong>，填写名称、API 根地址、模型 ID 和所需凭据。比如兼容服务通常提供以 <code>/v1</code> 结尾的根地址。界面有 <strong>测试</strong> 时先测试，再保存。</li>
+<li>在 <strong>工作台默认设置 → 模型</strong> 选择可用模型。在页面上方的 <strong>模型路由</strong> 选择让「任务运行」使用工作台默认设置。当前界面的「混合」或「研发工作台」模式都能做到这一点。若你只配置了个人凭据，可选择「个人」路由，并设好个人默认模型。</li>
+<li>查看模型名称是否已显示。第 5 步启动工单后，再在会话底部核对实际使用的模型。</li>
+<li>如果这个工作看板以前改过规则，点看板旁的 <strong>看板设置 → 阶段 → 规划</strong>。确认该阶段绑定了规划技能，结束工具为 <code>submit_plan</code>，关闭 <strong>自动批准（Approve on its own）</strong>，这样可以练习第 5 步的人审。</li>
+</ol>
+<p><strong>检查点</strong>　供应商已连接，工单运行明确指向一个可用模型。<code>Factory Local Demo</code> 是固定回复的模拟供应商，正式练习请选择能调用工具、读取和修改代码的模型。<a href="https://factory.mastra.ai/configure/models">模型连接、凭据与路由</a></p>
+<h2 id="section-7">3. 一次性确认合并后会发布 <a class="anchor" href="#section-7" aria-label="链接到这一节">#</a></h2>
+<ol>
+<li>在星河书店 GitHub 仓库打开 <strong>Settings → Pages</strong>。</li>
+<li>到 <strong>Build and deployment</strong>，确认 <strong>Source</strong> 是 <strong>Deploy from a branch</strong>，分支是 <strong>main</strong>，目录是 <strong>/ (root)</strong>。现有示例已经配置好。如果你在另一测试仓库复做，设好后点 <strong>Save</strong>，并确认站点入口文件在该目录。</li>
+<li>打开仓库的 <strong>Actions</strong>，找到最近一条 <strong>pages build and deployment</strong>，确认上一版发布成功。</li>
+<li>打开 <strong>Pages → Visit site</strong>，确认正式 URL。星河书店的地址是 <a href="https://ganggangtian.github.io/mastra-factory-bookstore-demo/">线上书店</a>。</li>
+</ol>
+<p><strong>检查点</strong>　你知道这个仓库发布哪条分支，以及去哪个页面查看发布结果。后续 Factory 产出的 PR 要以这条发布分支为目标。<a href="https://docs.github.com/en/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site">GitHub Pages 发布源</a></p>
+<h2 id="section-8">4. 创建一张 AI 能验收的工单 <a class="anchor" href="#section-8" aria-label="链接到这一节">#</a></h2>
+<ol>
+<li>在书店仓库点击 <strong>Issues → New issue</strong>。填标题「书目筛选后同时显示匹配数和总数」。<a href="https://github.com/ganggangtian/mastra-factory-bookstore-demo/issues/new?title=%E4%B9%A6%E7%9B%AE%E7%AD%9B%E9%80%89%E5%90%8E%E5%90%8C%E6%97%B6%E6%98%BE%E7%A4%BA%E5%8C%B9%E9%85%8D%E6%95%B0%E5%92%8C%E6%80%BB%E6%95%B0">打开新工单表单</a></li>
+<li>将下面内容复制到工单正文，点 <strong>Create（创建）</strong>，记下新工单的编号。正文中的样例针对星河书店的三本书。</li>
+<li>回 Factory，点左侧 <strong>工作（Work）</strong>。在 <strong>待处理（Intake）</strong> 找到同标题的卡片，打开后核对 GitHub 链接和编号。这里使用关联了真实仓库的工作看板；「星河书店演示看板」用于最后一节的手动练习。</li>
+</ol>
+<pre><code class="language-text">目标
+书目筛选后，用户可以看到匹配数量和全库总数。
+
+验收条件
+1. 打开页面、未筛选时显示「显示 3 本 / 共 3 本」。
+2. 选择「科普」时显示「显示 1 本 / 共 3 本」，且只看到《时间简史》。
+3. 在科普分类里搜索「三体」时显示 0 本，保留现有的无匹配提示。
+4. 清除关键词和分类后恢复为 3 本。
+5. npm test 通过，保留已有筛选测试，并为新计数行为补测试。
+
+范围
+仅修改书目展示、对应测试及必要的文档。提交 PR 到 main，说明实际执行的测试，
+在 PR 正文关联本工单。合并与发布验收由负责人操作。
+</code></pre>
+<p><strong>找不到卡片时</strong>　先回第 2 步确定仓库已关联且已选为任务来源，再检查 GitHub App 的 Recent Deliveries。用接入启用后创建的新工单验证，已有工单可能不会自动回填。最后检查是否被规则分配到了另一个看板。<a href="https://factory.mastra.ai/using/intake">工单接入与排查</a></p>
+<h2 id="section-9">5. 启动 AI，查看并批准方案 <a class="anchor" href="#section-9" aria-label="链接到这一节">#</a></h2>
+<ol>
+<li>在卡片右侧主操作或卡片菜单点 <strong>规划（Plan）</strong>。如果工作看板有初筛阶段，先点 <strong>调查（Investigate）</strong>，打开会话读调查结果。有追加问题时在会话回复。需要接单时，从卡片菜单选择 <strong>接受并规划（Accept and plan）</strong>。</li>
+<li>点击卡片标题进入会话，核对底部模型。看 AI 是否读取了正确仓库、描述了现有计数逻辑，并提出准备修改的文件与测试。若需要补充说明，可发送下面这段。</li>
+<li>等会话里出现方案卡片。展开看全文，核对修改范围、三种计数场景、测试命令及目标分支。有问题时点 <strong>驳回（Reject）</strong> 并在会话说明哪条验收没覆盖，请 AI 重新提交方案。</li>
+<li>方案符合预期后，在方案卡片点 <strong>批准并实现（Approve &amp; build）</strong>。回到看板确认卡片进入 <strong>实现中（Building）</strong>，或者从会话里看到 AI 开始改文件和执行检查。</li>
+</ol>
+<pre><code class="language-text">先按工单提交实现方案，等我批准后再改代码。请列出计数显示位置、
+零结果如何保留旧提示、要修改的文件和 npm test 的验证方法。
+</code></pre>
+<p><strong>如果只看到「移至某阶段」</strong>　确认你在真实仓库的工作看板。自定义看板需要在 <strong>看板设置 → 对应阶段</strong> 配置工作类型和规划技能。手动演示看板的按钮只移动卡片。方案等待审批时，回到会话处理方案卡，或在「等待审批」列表找对应任务。<a href="https://factory.mastra.ai/#create-your-first-pull-request">官方首张 PR 练习</a> · <a href="https://factory.mastra.ai/using/work-and-approvals">工作阶段和审批</a></p>
+<h2 id="section-10">6. 看 AI 实现、测试和预览 <a class="anchor" href="#section-10" aria-label="链接到这一节">#</a></h2>
+<ol>
+<li>保持在实现会话。到工作区的 <strong>文件 / 变更</strong> 查看实际改动，到会话里展开测试工具结果，核对 <code>npm test</code> 的退出状态。工具出现人工审批时，先看命令、目录和目的，再决定是否批准。</li>
+<li>如果 AI 漏了验收条件，在同一个会话补充，比如「请验证科普分类搜索三体时，计数仍显示 0 本并保留无匹配提示，补测试后再更新 PR。」</li>
+<li>如果沙箱支持端口预览，在会话发「请为当前分支启动静态预览，返回可打开的预览链接。不要修改部署配置。」打开链接，照第 4 步的验收条件点一遍。使用本机执行环境时需在本机打开开发服务器的地址，能否生成分享链接由沙箱决定。</li>
+<li>等 AI 给出 GitHub PR 链接。打开确认 PR 属于正确的仓库，目标是 <code>main</code>，正文有关联的 Issue，并列出了实际测试。</li>
+</ol>
+<p><strong>检查点</strong>　能看到代码 diff、真实测试结果和一条针对本任务的 PR 链接。没有 PR 时先查看会话最后一个失败的命令，例如测试失败、分支推送失败或 App 缺少权限。<a href="https://factory.mastra.ai/using/sessions">会话</a> · <a href="https://factory.mastra.ai/using/previews">预览</a></p>
+<p>如果失败的是沙箱中的 <code>gh</code> 命令，先让 AI 尝试用 Factory 的内置源码工具提交 PR。团队流程需要使用命令行时，由管理员按文档配置 <strong>设置 → 代码仓库 → GitHub CLI 令牌</strong>，凭据只填在设置里。<a href="https://factory.mastra.ai/configure/github#sandbox-command-line-access">沙箱命令行鉴权</a></p>
+<h2 id="section-11">7. 审查 PR，然后在 GitHub 合并 <a class="anchor" href="#section-11" aria-label="链接到这一节">#</a></h2>
+<ol>
+<li>回到 Factory 的 <strong>工作 → 审查（Review）</strong>。找到对应 PR 的卡片，点 <strong>审查（Review）</strong>，打开它的审查会话，查看提出的问题。工作卡记录原任务，审查卡对应一条 PR。</li>
+<li>到 GitHub 的 PR 页面，打开 <strong>Files changed</strong> 核对变更范围，打开 <strong>Checks</strong> 等测试通过。已有预览链接时，使用浏览器重走一轮验收。</li>
+<li>需要改动时，在 GitHub <strong>Files changed → Review changes → Request changes</strong> 提交具体反馈，或在 Factory 实现会话说明问题。新提交推送后刷新 <strong>Checks</strong>，必要时在 Factory 点 <strong>重新审查（Re-review）</strong>。</li>
+<li>验收和仓库规定的审查满足后，在 GitHub PR 页选择仓库允许的 <strong>Squash and merge</strong> 或 <strong>Merge pull request</strong>，再点击确认。启用了分支保护时，按合并区显示的要求先满足必需检查和审批。</li>
+</ol>
+<p><strong>检查点</strong>　PR 页面显示 <strong>Merged</strong>。同时记下合并提交，发布页要看到这个提交对应的运行记录。<a href="https://factory.mastra.ai/using/reviews">Factory 审查流程</a></p>
+<h2 id="section-12">8. 等发布成功，再打开线上站点验收 <a class="anchor" href="#section-12" aria-label="链接到这一节">#</a></h2>
+<ol>
+<li>在 GitHub 仓库点 <strong>Actions → pages build and deployment</strong>，打开与刚才合并提交对应的那次运行。若工作流仍在排队或运行，等待完成。失败时展开失败的步骤看日志，并核对第 3 步的发布分支及目录。</li>
+<li>运行变为 <strong>Success</strong> 后，从 <strong>Settings → Pages → Visit site</strong> 打开正式 URL。用手机或电脑重新加载页面，按下面四项重新验证。</li>
+<li>回 Factory 看工作卡和 PR 的审查卡。等待 GitHub 事件同步后核对它们的阶段。如果同一工单仍有其他 PR，要逐一检查。最后在工单或会话里记下 PR、发布链接和验收结果。</li>
+</ol>
+<table>
+<thead>
+<tr>
+<th>线上操作</th>
+<th>你应该看到</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>打开书目页，保留全部分类</td>
+<td>显示 3 本 / 共 3 本</td>
+</tr>
+<tr>
+<td>选择科普</td>
+<td>显示 1 本 / 共 3 本</td>
+</tr>
+<tr>
+<td>保持科普分类并搜索三体</td>
+<td>显示 0 本 / 共 3 本，保留无匹配提示</td>
+</tr>
+<tr>
+<td>清空关键词并选择全部分类</td>
+<td>恢复为显示 3 本 / 共 3 本</td>
+</tr>
+</tbody></table>
+<p>以 <strong>PR 已合并、发布运行成功、线上验收通过</strong> 三项一起判断交付完成。</p>
+<h2 id="section-13">本地演示练习 <a class="anchor" href="#section-13" aria-label="链接到这一节">#</a></h2>
+<ol>
+<li>在安装 Factory 的电脑打开 <a href="http://localhost:4111/signin">本地登录页</a>。演示邮箱为 <code>demo@factory.example</code>，随机密码在项目目录的 <code>.runtime/demo-account.json</code>。</li>
+<li>点左侧 <strong>星河书店演示看板</strong>，打开已完成的「给书目增加分类筛选」，依次查看卡片里的 GitHub 工单、PR 和线上书店链接。可以参照第 7、8 步检查已有交付记录。</li>
+<li>练习卡片流转时，打开「验证空查询提示」，点 <strong>移至方案确认</strong>，再从卡片菜单继续移到实现中、待审查、已完成。每次移动后，打开卡片查看阶段和流转记录。这些阶段用于人工模拟；要启动 AI，请按第 1、2 步接入服务和仓库。</li>
+<li>需要调整界面语言时，从左下打开 <strong>设置 → 我的账户 → 偏好设置 → 语言</strong>。语言在主题正下方，切换后会刷新页面。</li>
+</ol>
+<p>在手机上可直接读 <a href="https://ganggangtian.github.io/mastra-factory-bookstore-demo/guide/manual.html">线上手册</a>。本机的 Factory 入口在部署电脑上使用。想了解更多适用场景，打开 <a href="index.html">功能与场景指南</a>。</p>
+<h2 id="section-14">附录 · 启停与常见故障 <a class="anchor" href="#section-14" aria-label="链接到这一节">#</a></h2>
+<p>Factory 已在运行时直接登录。服务停止后，在项目根目录用 PowerShell 检查数据库和启动服务：</p>
 <pre><code class="language-powershell">docker context show
 docker compose config --quiet
 docker compose up -d --wait
 .\scripts\local-server.ps1 start
 </code></pre>
-<p>用 <code>.\scripts\local-server.ps1 stop</code> 停止 Factory。停数据库可用 <code>docker compose stop</code>。数据库使用持久卷，停止后保留看板、账户和工单。不要用 <code>docker compose down -v</code> 来做日常停机，它会删除此部署的数据库卷。</p>
-<p>首次复制项目到另一台 Windows 机器时，准备 Node.js 22.19 或更新版本、Git、Docker Desktop、Compose，以及系统自带的 <code>tar</code>。在根目录按顺序运行：</p>
-<pre><code class="language-powershell">npm.cmd ci
-npm.cmd run setup:env
-docker context show
-docker compose config --quiet
-docker compose up -d --wait
-npm.cmd run build
-.\scripts\local-server.ps1 start
-</code></pre>
-<p>等 <a href="http://localhost:4111/signin">登录页</a> 能打开，再运行 <code>npm.cmd run demo:seed</code>。脚本保留已有同名演示卡片，不覆盖你手动移动过的阶段。数据库端口默认是 54330，Factory 是 4111，模拟模型是 4112。若 Docker 提示地址池冲突，在 <code>.env</code> 中把 <code>FACTORY_DOCKER_SUBNET</code> 设为已核对可用的网段，再验证 Compose 配置。</p>
-<h3 id="section-6">排查常见问题 <a class="anchor" href="#section-6" aria-label="链接到这一节">#</a></h3>
+<p>停止 Factory 用 <code>.\scripts\local-server.ps1 stop</code>，暂停数据库用 <code>docker compose stop</code>。保留数据卷。如果是首次在新机器安装，先准备 Node.js 22.19 或更新版本、Git、Docker Desktop 和 <code>tar</code>。在项目根目录执行 <code>npm.cmd ci</code>、<code>npm.cmd run setup:env</code>，启动数据库，再运行 <code>npm.cmd run build</code> 与启动脚本。创建演示卡片用 <code>npm.cmd run demo:seed</code>。</p>
 <table>
 <thead>
 <tr>
 <th>现象</th>
-<th>检查</th>
+<th>先去哪里看</th>
 </tr>
 </thead>
 <tbody><tr>
-<td>浏览器打不开</td>
-<td>查看 <code>.runtime/factory.stdout.log</code> 和 <code>.runtime/factory.stderr.log</code>，确认 4111 没有被占用。</td>
+<td>Factory 页面打不开</td>
+<td>查看 <code>.runtime/factory.stdout.log</code> 和 <code>.runtime/factory.stderr.log</code>，确认 4111 正在监听，<code>docker compose ps</code> 中数据库为 healthy。</td>
 </tr>
 <tr>
-<td>数据库连接失败</td>
-<td>运行 <code>docker compose ps</code>，确认 PostgreSQL 为 healthy，且 <code>.env</code> 中的数据库连接串和初始化凭据匹配。</td>
+<td>GitHub 授权后没返回</td>
+<td>核对 App 的 Callback URL、用户访问的 Factory 地址和 <code>MASTRACODE_PUBLIC_URL</code>。</td>
 </tr>
 <tr>
-<td>只看到关联仓库提示</td>
-<td>演示账户选择「星河书店演示看板」。内置工作看板需要先关联仓库。</td>
+<td>工单能进但 AI 没开始</td>
+<td>看卡片是否等待你点「规划」或「启动」。再检查模型路由、模型凭据和会话错误。</td>
 </tr>
 <tr>
-<td>新 GitHub 工单没进来</td>
-<td>确认 App 已安装到仓库、Factory 已关联仓库、任务接入已开启，然后新建工单验证事件。</td>
+<td>方案已批准但没提交 PR</td>
+<td>看实现会话的最新工具结果、GitHub App 权限、仓库授权范围和分支规则。</td>
 </tr>
 <tr>
-<td>语言未切换或页面仍显示旧文案</td>
-<td>在「我的账户 → 偏好设置」确认语言，刷新页面。修改词条后用 <code>npm.cmd run ui:build</code> 重新构建并重启。</td>
+<td>PR 已合并但线上没有更新</td>
+<td>到 <strong>Actions</strong> 按合并提交找发布运行，等待成功后重开正式 URL，再核对 Pages 发布源。</td>
 </tr>
 </tbody></table>
-<h2 id="section-7">接入真实仓库和模型 <a class="anchor" href="#section-7" aria-label="链接到这一节">#</a></h2>
-<ol>
-<li>备份 <code>.env</code> 和数据库。把 <code>FACTORY_DEMO</code> 改为 <code>false</code>，移除真实环境不需要的演示账户和模型。将此部署开放给其他用户之前，用独立数据库初始化正式环境。</li>
-<li>为 Factory 创建 GitHub App，按官方文档设置权限、事件和回调，并安装到计划接入的仓库。将 <code>.env.example</code> 中的 <code>GITHUB_APP_*</code> 填入正式环境。需要由 GitHub 投递 webhook 时，使用 GitHub 可达的 HTTPS 地址，并同步更新 <code>MASTRACODE_PUBLIC_URL</code> 与 App 回调。登录允许注册的行为由 <code>FACTORY_ALLOW_SIGN_UP</code> 控制，完成管理员初始化后可设为 <code>false</code>。<a href="https://factory.mastra.ai/configure/github#use-your-own-github-app">GitHub App 配置</a></li>
-<li>启动后，在「设置 → 代码仓库」关联目标仓库，在「设置 → 模型」连接模型供应商并选择工作台默认模型。</li>
-<li>在「设置 → 任务接入」启用 GitHub 工单同步并选择仓库。新建一张范围明确的 Issue，在工作看板调查、审批方案、实现并审查 PR。保持仓库自己的分支保护和必需检查。</li>
-<li>当前本地模板的执行器会以 Factory 服务账户运行命令。对团队共享或不受信任的仓库，先在 <code>src/mastra/index.ts</code> 改用有隔离的沙箱提供方。<a href="https://factory.mastra.ai/configure/sandboxes">沙箱配置</a> · <a href="https://factory.mastra.ai/deployment#self-host">部署文档</a></li>
-</ol>
-<h2 id="section-8">维护中文资源 <a class="anchor" href="#section-8" aria-label="链接到这一节">#</a></h2>
-<p>主界面来自固定版本的 Mastra Factory 源码。词条集中在 <code>locales/zh-CN.json</code>。修改后先停止服务，运行 <code>npm.cmd run ui:build</code>，再重新启动。使用 <code>npm.cmd run ui:audit</code> 生成 <code>.runtime/locale-inventory.json</code>，其中记录扫描到的候选字符串、文件位置及翻译是否命中。工单标题、描述、仓库和分支名、会话原文、代码及技术标识保持输入内容。</p>
-<p>本版覆盖登录、看板、卡片流转、规则、主要设置、常见空状态、相对时间及部分动态文案。源码扫描命中 956 条翻译，候选还包含技术标识、未译文案和上游片段。高级规则、第三方控件和供应商报错仍有英文。</p>
-<p>先用 <code>npm.cmd run demo:run</code> 建立演练卡，再运行 <code>npm.cmd run ui:check</code>。需要已安装 Playwright Chromium，或将 <code>FACTORY_BROWSER_PATH</code> 指向现有 Chromium 可执行文件。结果写入 <code>.runtime/ui-check.json</code>，截图为 <code>.runtime/demo-board.png</code>。更新两份 Markdown 后执行 <code>npm.cmd run docs:build</code>，可同时刷新手机用的两份 HTML。</p>
-<h2 id="section-9">本次验收记录 <a class="anchor" href="#section-9" aria-label="链接到这一节">#</a></h2>
-<ul>
-<li>Factory 生产构建已启动，PostgreSQL 为健康状态。Factory 和本地模拟模型都只监听回环地址。</li>
-<li>浏览器验收覆盖 23 个视图或语言状态，包含登录、桌面及移动看板、卡片详情、看板配置、规则和设置。未记录浏览器脚本异常。</li>
-<li>六张演示卡片已保存在数据库。演练卡已完成，本地 Git 合并前后各通过四项测试。模拟端点通过中文流式响应检查。</li>
-<li>上游模型目录接口在一次复测中返回过 504。演练改为核对 Factory 中保存的模拟供应商，再直接验证模拟端点。真实模型调用和 GitHub PR 可按上面的接入流程单独验收。</li>
-</ul>
+<p>修改 Markdown 后运行 <code>npm.cmd run docs:build</code>，会重新生成手机用的 HTML 手册和场景指南。</p>
 </article>
     <a class="return" href="#content">回到顶部</a>
   </main>
