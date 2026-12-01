@@ -75,6 +75,7 @@ th { color: var(--ink); background: var(--page); }
 <li>打开 <a href="https://ganggangtian.github.io/mastra-factory-bookstore-demo/">线上星河书店</a>。</li>
 <li>对照 <a href="https://github.com/ganggangtian/mastra-factory-bookstore-demo/issues/1">GitHub 工单 #1</a> 和 <a href="https://github.com/ganggangtian/mastra-factory-bookstore-demo/pull/2">PR #2</a>，查看需求、代码改动、自动测试和合并。</li>
 <li>选择「科普」应只剩《时间简史》。输入「三体」并切回「小说」，应只剩《三体》。清除关键词和分类后，应看到三本书。</li>
+<li>在星河书店演示看板打开已完成的「给书目增加分类筛选」。卡片附有工单、PR 和线上预览。要重新核对，可运行 <code>npm.cmd run demo:github</code>，它在核对 GitHub 合并与发布结果后回填卡片。</li>
 </ol>
 <h2 id="section-4">走一遍任务流程 <a class="anchor" href="#section-4" aria-label="链接到这一节">#</a></h2>
 <table>
@@ -170,7 +171,7 @@ npm.cmd run build
 <h2 id="section-8">维护中文资源 <a class="anchor" href="#section-8" aria-label="链接到这一节">#</a></h2>
 <p>主界面来自固定版本的 Mastra Factory 源码。词条集中在 <code>locales/zh-CN.json</code>。修改后先停止服务，运行 <code>npm.cmd run ui:build</code>，再重新启动。使用 <code>npm.cmd run ui:audit</code> 生成 <code>.runtime/locale-inventory.json</code>，其中记录扫描到的候选字符串、文件位置及翻译是否命中。工单标题、描述、仓库和分支名、会话原文、代码及技术标识保持输入内容。</p>
 <p>本版覆盖登录、看板、卡片流转、规则、主要设置、常见空状态、相对时间及部分动态文案。源码扫描命中 956 条翻译，候选还包含技术标识、未译文案和上游片段。高级规则、第三方控件和供应商报错仍有英文。</p>
-<p>先用 <code>npm.cmd run demo:run</code> 建立演练卡，再运行 <code>npm.cmd run ui:check</code>。需要已安装 Playwright Chromium，或将 <code>FACTORY_BROWSER_PATH</code> 指向现有 Chromium 可执行文件。结果写入 <code>.runtime/ui-check.json</code>，截图为 <code>.runtime/demo-board.png</code>。</p>
+<p>先用 <code>npm.cmd run demo:run</code> 建立演练卡，再运行 <code>npm.cmd run ui:check</code>。需要已安装 Playwright Chromium，或将 <code>FACTORY_BROWSER_PATH</code> 指向现有 Chromium 可执行文件。结果写入 <code>.runtime/ui-check.json</code>，截图为 <code>.runtime/demo-board.png</code>。更新两份 Markdown 后执行 <code>npm.cmd run docs:build</code>，可同时刷新手机用的两份 HTML。</p>
 <h2 id="section-9">本次验收记录 <a class="anchor" href="#section-9" aria-label="链接到这一节">#</a></h2>
 <ul>
 <li>Factory 生产构建已启动，PostgreSQL 为健康状态。Factory 和本地模拟模型都只监听回环地址。</li>
