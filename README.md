@@ -5,5 +5,5 @@
 在此目录运行 `npm test`，检查关键词、分类和 CSV 编码。线上项目在 GitHub Pages 部署。
 
 - [书店预览](https://ganggangtian.github.io/mastra-factory-bookstore-demo/)
-- [Factory 学习中心](https://ganggangtian.github.io/mastra-factory-bookstore-demo/guide/)
+- [Factory 学习中心](https://ganggangtian.github.io/mastra-factory-guide/)
 - [项目工单](https://github.com/ganggangtian/mastra-factory-bookstore-demo/issues)
