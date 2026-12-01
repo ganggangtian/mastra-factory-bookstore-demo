@@ -1,0 +1,186 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mastra Factory 操作使用手册</title>
+<style>:root { color-scheme: light; --ink: #172843; --dim: #4c6078; --page: #f2f5f9; --paper: #fff; --line: #c0cfde; --accent: #04676b; }
+* { box-sizing: border-box; }
+html { scroll-padding-top: 4.5rem; }
+body { margin: 0; color: var(--ink); background: var(--page); font: 1rem/1.7 "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", system-ui, sans-serif; }
+a { color: var(--accent); text-underline-offset: .2em; overflow-wrap: anywhere; }
+a:focus-visible, summary:focus-visible { outline: 3px solid var(--accent); outline-offset: .15rem; }
+.skip { position: absolute; left: 1rem; top: -5rem; background: var(--paper); padding: .55rem .9rem; z-index: 9; }
+.skip:focus { top: .5rem; }
+.mast { position: sticky; top: 0; z-index: 2; display: flex; justify-content: space-between; gap: .5rem 1.5rem; align-items: center; padding: .7rem max(1rem, calc((100vw - 72rem) / 2)); background: var(--paper); border-bottom: 1px solid var(--line); }
+.mast nav { display: flex; flex-wrap: wrap; gap: .25rem 1rem; font-size: .9rem; }
+.mast nav a[aria-current] { font-weight: 750; text-decoration-thickness: .16em; }
+.brand { color: var(--ink); font-weight: 750; text-decoration: none; white-space: nowrap; }
+.spread { width: min(calc(100% - 2rem), 72rem); margin: 2.5rem auto 4rem; display: grid; grid-template-columns: 13rem minmax(0, 1fr); gap: clamp(1.5rem, 4vw, 4rem); align-items: start; }
+aside { position: sticky; top: 5.25rem; padding: .65rem 0 .65rem .9rem; border-left: 2px solid var(--line); }
+summary { cursor: pointer; font-weight: 700; }
+aside ol { margin: .5rem 0 0; padding-left: 1.1rem; font-size: .9rem; }
+aside li + li { margin-top: .28rem; }
+main { background: var(--paper); border-top: 3px solid var(--ink); padding: clamp(1rem, 4vw, 3rem); min-width: 0; }
+h1, h2, h3 { line-height: 1.35; text-wrap: balance; }
+h1 { font: 750 clamp(1.95rem, 4vw, 3.45rem)/1.2 "Noto Serif CJK SC", "Songti SC", SimSun, serif; margin: 0 0 1.4rem; }
+h2 { margin: 2.4rem 0 .8rem; padding-top: .95rem; border-top: 1px solid var(--line); }
+h3 { margin: 1.5rem 0 .65rem; }
+.anchor { font-size: .75em; font-weight: 500; }
+li + li { margin-top: .4rem; }
+pre { padding: .7rem .95rem; border-left: 3px solid var(--line); background: var(--page); overflow-x: auto; }
+code { padding: .05rem .2rem; background: var(--page); font: .88em/1.6 ui-monospace, Consolas, monospace; overflow-wrap: anywhere; }
+pre code { padding: 0; overflow-wrap: normal; }
+table { width: 100%; table-layout: fixed; border-collapse: collapse; margin: 1rem 0; font-size: .92rem; }
+th, td { padding: .5rem .65rem; border-bottom: 1px solid var(--line); vertical-align: top; text-align: left; overflow-wrap: anywhere; }
+th { color: var(--ink); background: var(--page); }
+.return { display: inline-block; margin-top: 1.4rem; }
+@media (max-width: 720px) {
+  html { scroll-padding-top: 6rem; }
+  .mast { flex-wrap: wrap; }
+  .spread { grid-template-columns: 1fr; gap: .9rem; margin-top: .95rem; width: min(calc(100% - 1.2rem), 69rem); }
+  aside { position: static; padding-block: .25rem; }
+  aside ol { columns: 2; column-gap: 1.15rem; }
+  aside li { break-inside: avoid; }
+  table { font-size: .83rem; }
+  th, td { padding: .4rem .35rem; }
+}
+@media print { .mast, aside, .return, .anchor, .skip { display: none; } .spread { display: block; margin: 0; width: 100%; } main { padding: 0; border: 0; } body { background: white; } tr { break-inside: avoid; } }
+</style>
+</head>
+<body>
+<a class="skip" href="#content">跳到正文</a>
+<header class="mast">
+  <a class="brand" href="index.html">Factory 学习中心</a>
+  <nav aria-label="文档"><a href="index.html">功能与场景</a><a href="manual.html" aria-current="page">操作使用手册</a><a href="https://ganggangtian.github.io/mastra-factory-bookstore-demo/">书店演示</a></nav>
+</header>
+<div class="spread">
+  <aside>
+    <details open><summary>本页目录</summary><nav aria-label="本页目录"><ol><li><a href="#section-1">第一次打开</a></li><li><a href="#section-2">手机浏览</a></li><li><a href="#section-3">查看真实 GitHub 交付</a></li><li><a href="#section-4">走一遍任务流程</a></li><li><a href="#section-5">停止、重启和重新安装</a></li><li><a href="#section-7">接入真实仓库和模型</a></li><li><a href="#section-8">维护中文资源</a></li><li><a href="#section-9">本次验收记录</a></li></ol></nav></details>
+  </aside>
+  <main id="content">
+    <h1>Mastra Factory 操作使用手册</h1>
+    <article><p>想按角色和研发场景了解产品时，先看 <a href="index.html">功能与场景指南</a>。本手册用于启动环境、操作演示和接入真实服务。</p>
+<h2 id="section-1">第一次打开 <a class="anchor" href="#section-1" aria-label="链接到这一节">#</a></h2>
+<ol>
+<li>在部署机器上用浏览器打开 <a href="http://localhost:4111">http://localhost:4111</a>。请沿用这个地址，登录会话与浏览器访问的主机名关联。</li>
+<li>用演示账户登录。邮箱是 <code>demo@factory.example</code>，生成的随机密码在项目目录的 <code>.runtime/demo-account.json</code> 中。这个文件属于本机运行数据，勿提交到版本库。</li>
+<li>点击左侧「星河书店演示看板」。如果左栏收起，先展开。</li>
+<li>点左下设置图标，进入「我的账户 → 偏好设置」。语言和主题在一起。首次访问跟随浏览器语言，之后记住所选语言。切换会刷新页面，先保存正在编辑的内容。</li>
+</ol>
+<h2 id="section-2">手机浏览 <a class="anchor" href="#section-2" aria-label="链接到这一节">#</a></h2>
+<p>在手机上打开 <a href="https://ganggangtian.github.io/mastra-factory-bookstore-demo/guide/manual.html">线上操作手册</a> 或 <a href="https://ganggangtian.github.io/mastra-factory-bookstore-demo/guide/">功能与场景指南</a>。两个 HTML 文件从项目内的 Markdown 生成，下载后也能离线阅读。手机上的 <code>localhost</code> 指向手机本身，电脑的 Factory 仍在部署机器上使用。</p>
+<h2 id="section-3">查看真实 GitHub 交付 <a class="anchor" href="#section-3" aria-label="链接到这一节">#</a></h2>
+<ol>
+<li>打开 <a href="https://ganggangtian.github.io/mastra-factory-bookstore-demo/">线上星河书店</a>。</li>
+<li>对照 <a href="https://github.com/ganggangtian/mastra-factory-bookstore-demo/issues/1">GitHub 工单 #1</a> 和 <a href="https://github.com/ganggangtian/mastra-factory-bookstore-demo/pull/2">PR #2</a>，查看需求、代码改动、自动测试和合并。</li>
+<li>选择「科普」应只剩《时间简史》。输入「三体」并切回「小说」，应只剩《三体》。清除关键词和分类后，应看到三本书。</li>
+</ol>
+<h2 id="section-4">走一遍任务流程 <a class="anchor" href="#section-4" aria-label="链接到这一节">#</a></h2>
+<table>
+<thead>
+<tr>
+<th>阶段</th>
+<th>演示任务</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>待处理</td>
+<td>验证空查询提示</td>
+</tr>
+<tr>
+<td>方案确认</td>
+<td>导出订单 CSV 时保留中文</td>
+</tr>
+<tr>
+<td>实现中</td>
+<td>给书目增加分类筛选</td>
+</tr>
+<tr>
+<td>待审查</td>
+<td>补充本地启动说明</td>
+</tr>
+<tr>
+<td>已完成</td>
+<td>修复中文书名的搜索匹配</td>
+</tr>
+</tbody></table>
+<ol>
+<li>打开任意卡片，查看中文描述和验收要求。</li>
+<li>用卡片菜单或拖动将「验证空查询提示」移到「方案确认」。依次移到「实现中」「待审查」「已完成」。刷新后确认位置仍然正确。</li>
+<li>想看搜索和 CSV 的具体验收，可以在项目根目录运行 <code>npm.cmd --prefix demo/bookstore test</code>。测试覆盖中文匹配、英文大小写、空输入和 UTF-8 CSV。</li>
+<li>运行 <code>npm.cmd run demo:run</code> 可重走自动化演练。脚本创建或复用「演练：空查询显示中文提示」，经原生看板依次进入规划、实现、审查和完成。在独立的 <code>.runtime/bookstore-rehearsal</code> Git 仓库创建实现分支，写入变更、运行测试并合并到本地 <code>main</code>。提交标识记录在卡片和 <code>.runtime/demo-rehearsal.json</code>。</li>
+</ol>
+<p>演示看板用原生 Factory 看板和数据库保存任务。各阶段配置为手动流转。自动化演练由脚本驱动阶段、Git 和测试。模型设置里另有名为 <code>Factory Local Demo</code> 的本地模型端点，用固定的中文流式回复验证模型接口。真实 GitHub 示例走仓库自己的 CI 与 Pages。Factory 原生接管仓库需按下文配置 GitHub App 和可用模型。</p>
+<h2 id="section-5">停止、重启和重新安装 <a class="anchor" href="#section-5" aria-label="链接到这一节">#</a></h2>
+<p>在 PowerShell 中进入项目根目录。平时重启只需以下命令：</p>
+<pre><code class="language-powershell">docker context show
+docker compose config --quiet
+docker compose up -d --wait
+.\scripts\local-server.ps1 start
+</code></pre>
+<p>用 <code>.\scripts\local-server.ps1 stop</code> 停止 Factory。停数据库可用 <code>docker compose stop</code>。数据库使用持久卷，停止后保留看板、账户和工单。不要用 <code>docker compose down -v</code> 来做日常停机，它会删除此部署的数据库卷。</p>
+<p>首次复制项目到另一台 Windows 机器时，准备 Node.js 22.19 或更新版本、Git、Docker Desktop、Compose，以及系统自带的 <code>tar</code>。在根目录按顺序运行：</p>
+<pre><code class="language-powershell">npm.cmd ci
+npm.cmd run setup:env
+docker context show
+docker compose config --quiet
+docker compose up -d --wait
+npm.cmd run build
+.\scripts\local-server.ps1 start
+</code></pre>
+<p>等 <a href="http://localhost:4111/signin">登录页</a> 能打开，再运行 <code>npm.cmd run demo:seed</code>。脚本保留已有同名演示卡片，不覆盖你手动移动过的阶段。数据库端口默认是 54330，Factory 是 4111，模拟模型是 4112。若 Docker 提示地址池冲突，在 <code>.env</code> 中把 <code>FACTORY_DOCKER_SUBNET</code> 设为已核对可用的网段，再验证 Compose 配置。</p>
+<h3 id="section-6">排查常见问题 <a class="anchor" href="#section-6" aria-label="链接到这一节">#</a></h3>
+<table>
+<thead>
+<tr>
+<th>现象</th>
+<th>检查</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>浏览器打不开</td>
+<td>查看 <code>.runtime/factory.stdout.log</code> 和 <code>.runtime/factory.stderr.log</code>，确认 4111 没有被占用。</td>
+</tr>
+<tr>
+<td>数据库连接失败</td>
+<td>运行 <code>docker compose ps</code>，确认 PostgreSQL 为 healthy，且 <code>.env</code> 中的数据库连接串和初始化凭据匹配。</td>
+</tr>
+<tr>
+<td>只看到关联仓库提示</td>
+<td>演示账户选择「星河书店演示看板」。内置工作看板需要先关联仓库。</td>
+</tr>
+<tr>
+<td>新 GitHub 工单没进来</td>
+<td>确认 App 已安装到仓库、Factory 已关联仓库、任务接入已开启，然后新建工单验证事件。</td>
+</tr>
+<tr>
+<td>语言未切换或页面仍显示旧文案</td>
+<td>在「我的账户 → 偏好设置」确认语言，刷新页面。修改词条后用 <code>npm.cmd run ui:build</code> 重新构建并重启。</td>
+</tr>
+</tbody></table>
+<h2 id="section-7">接入真实仓库和模型 <a class="anchor" href="#section-7" aria-label="链接到这一节">#</a></h2>
+<ol>
+<li>备份 <code>.env</code> 和数据库。把 <code>FACTORY_DEMO</code> 改为 <code>false</code>，移除真实环境不需要的演示账户和模型。将此部署开放给其他用户之前，用独立数据库初始化正式环境。</li>
+<li>为 Factory 创建 GitHub App，按官方文档设置权限、事件和回调，并安装到计划接入的仓库。将 <code>.env.example</code> 中的 <code>GITHUB_APP_*</code> 填入正式环境。需要由 GitHub 投递 webhook 时，使用 GitHub 可达的 HTTPS 地址，并同步更新 <code>MASTRACODE_PUBLIC_URL</code> 与 App 回调。登录允许注册的行为由 <code>FACTORY_ALLOW_SIGN_UP</code> 控制，完成管理员初始化后可设为 <code>false</code>。<a href="https://factory.mastra.ai/configure/github#use-your-own-github-app">GitHub App 配置</a></li>
+<li>启动后，在「设置 → 代码仓库」关联目标仓库，在「设置 → 模型」连接模型供应商并选择工作台默认模型。</li>
+<li>在「设置 → 任务接入」启用 GitHub 工单同步并选择仓库。新建一张范围明确的 Issue，在工作看板调查、审批方案、实现并审查 PR。保持仓库自己的分支保护和必需检查。</li>
+<li>当前本地模板的执行器会以 Factory 服务账户运行命令。对团队共享或不受信任的仓库，先在 <code>src/mastra/index.ts</code> 改用有隔离的沙箱提供方。<a href="https://factory.mastra.ai/configure/sandboxes">沙箱配置</a> · <a href="https://factory.mastra.ai/deployment#self-host">部署文档</a></li>
+</ol>
+<h2 id="section-8">维护中文资源 <a class="anchor" href="#section-8" aria-label="链接到这一节">#</a></h2>
+<p>主界面来自固定版本的 Mastra Factory 源码。词条集中在 <code>locales/zh-CN.json</code>。修改后先停止服务，运行 <code>npm.cmd run ui:build</code>，再重新启动。使用 <code>npm.cmd run ui:audit</code> 生成 <code>.runtime/locale-inventory.json</code>，其中记录扫描到的候选字符串、文件位置及翻译是否命中。工单标题、描述、仓库和分支名、会话原文、代码及技术标识保持输入内容。</p>
+<p>本版覆盖登录、看板、卡片流转、规则、主要设置、常见空状态、相对时间及部分动态文案。源码扫描命中 956 条翻译，候选还包含技术标识、未译文案和上游片段。高级规则、第三方控件和供应商报错仍有英文。</p>
+<p>先用 <code>npm.cmd run demo:run</code> 建立演练卡，再运行 <code>npm.cmd run ui:check</code>。需要已安装 Playwright Chromium，或将 <code>FACTORY_BROWSER_PATH</code> 指向现有 Chromium 可执行文件。结果写入 <code>.runtime/ui-check.json</code>，截图为 <code>.runtime/demo-board.png</code>。</p>
+<h2 id="section-9">本次验收记录 <a class="anchor" href="#section-9" aria-label="链接到这一节">#</a></h2>
+<ul>
+<li>Factory 生产构建已启动，PostgreSQL 为健康状态。Factory 和本地模拟模型都只监听回环地址。</li>
+<li>浏览器验收覆盖 23 个视图或语言状态，包含登录、桌面及移动看板、卡片详情、看板配置、规则和设置。未记录浏览器脚本异常。</li>
+<li>六张演示卡片已保存在数据库。演练卡已完成，本地 Git 合并前后各通过四项测试。模拟端点通过中文流式响应检查。</li>
+<li>上游模型目录接口在一次复测中返回过 504。演练改为核对 Factory 中保存的模拟供应商，再直接验证模拟端点。真实模型调用和 GitHub PR 可按上面的接入流程单独验收。</li>
+</ul>
+</article>
+    <a class="return" href="#content">回到顶部</a>
+  </main>
+</div>
+</body>
+</html>
