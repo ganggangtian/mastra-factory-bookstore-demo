@@ -1,12 +1,15 @@
-import { books, searchBooks } from './catalog.mjs';
+import { books, browseBooks } from './catalog.mjs';
 
 const query = document.querySelector('#query');
+const categorySelect = document.querySelector('#category');
 const list = document.querySelector('#books');
 const status = document.querySelector('#status');
+for (const category of new Set(books.map(book => book.category))) {
+  categorySelect.add(new Option(category, category));
+}
 
 function render() {
-  const term = query.value.trim();
-  const results = term ? searchBooks(term) : books;
+  const results = browseBooks(query.value, categorySelect.value);
   list.replaceChildren(...results.map(({ title, category }) => {
     const entry = document.createElement('li');
     entry.className = 'book';
@@ -25,4 +28,5 @@ document.querySelector('#search').addEventListener('submit', event => {
   render();
 });
 query.addEventListener('input', render);
+categorySelect.addEventListener('change', render);
 render();
