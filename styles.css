@@ -21,9 +21,11 @@ h1 span { color: var(--teal); }
 h2 { margin: 0 0 .9rem; }
 form label { display: block; font-size: .9rem; font-weight: 650; margin-bottom: .35rem; }
 .search-row { display: flex; gap: .5rem; max-width: 34rem; }
-input, button { font: inherit; min-height: 2.75rem; border: 1px solid var(--line); border-radius: .25rem; }
+input, button, select { font: inherit; min-height: 2.75rem; border: 1px solid var(--line); border-radius: .25rem; }
 input { padding: .4rem .65rem; width: 100%; min-width: 0; color: var(--navy); }
 button { padding: .4rem 1.15rem; background: var(--navy); color: white; cursor: pointer; white-space: nowrap; }
+.category-row { margin-top: 1rem; }
+select { min-width: 9rem; color: var(--navy); background: var(--paper); padding: .3rem .6rem; }
 #status { color: var(--muted); min-height: 1.65em; margin: .85rem 0; font-size: .875rem; }
 .books { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr)); gap: 1.25rem; padding: 0; margin: 0; list-style: none; }
 .book { min-width: 0; border-top: 1px solid var(--line); padding: 1rem 0 0; }
