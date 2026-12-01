@@ -1,8 +1,6 @@
 name: 线上书店验收
 on:
-  workflow_run:
-    workflows: ['pages build and deployment']
-    types: [completed]
+  push:
     branches: [main]
   workflow_dispatch:
 
@@ -15,9 +13,31 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
+  wait-for-pages:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - name: 等待同一提交的 Pages 部署成功
+        uses: actions/github-script@v7
+        with:
+          script: |
+            const {owner, repo} = context.repo;
+            for (let i = 0; i < 60; i++) {
+              const {data} = await github.rest.repos.listDeployments({owner, repo, environment: 'github-pages', sha: context.sha});
+              const deployment = data.find(d => d.sha === context.sha && d.environment === 'github-pages');
+              if (deployment) {
+                const {data: statuses} = await github.rest.repos.listDeploymentStatuses({owner, repo, deployment_id: deployment.id, per_page: 1});
+                const status = statuses[0]?.state;
+                if (status === 'success') return;
+                if (['error', 'failure', 'inactive'].includes(status)) throw Error('Pages: ' + status);
+              }
+              await new Promise(resolve => setTimeout(resolve, 6000));
+            }
+            core.setFailed('Timed out waiting for Pages deployment ' + context.sha);
   verify:
     name: accept-issue-1
-    if: github.ref == 'refs/heads/main' && (github.event_name == 'workflow_dispatch' || (github.event.workflow_run.conclusion == 'success' && github.event.workflow_run.head_sha == github.sha && github.event.workflow_run.head_repository.full_name == github.repository))
+    needs: wait-for-pages
     runs-on: ubuntu-latest
     timeout-minutes: 12
     steps:
