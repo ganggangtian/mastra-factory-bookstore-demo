@@ -2,5 +2,8 @@
   "name": "factory-demo-bookstore",
   "private": true,
   "type": "module",
-  "scripts": { "test": "node --test" }
+  "scripts": {
+    "dev": "node scripts/dev-server.mjs",
+    "test": "node --test"
+  }
 }
